@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Family Cabs – Télécharger l’app</title>
+    <meta name="description" content="Choisissez votre store pour installer l’application Family Cabs (App Store ou Google Play). Redirection automatique selon votre appareil." />
+    <style>
+      :root{--bg:#0f0f12;--card:#15171c;--text:#f5f7fb;--muted:#a7acb8;--accent:#17bebb}
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{margin:0;display:grid;place-items:center;background:radial-gradient(80% 120% at 80% 10%, #121421 0%, #0f0f12 60%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif}
+      .wrap{max-width:560px;width:100%;padding:24px}
+      .card{background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.35)}
+      h1{font-size:24px;margin:0 0 8px}
+      p{margin:0 0 16px;color:var(--muted)}
+      .btns{display:grid;gap:16px;margin-top:20px}
+      .btn{display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:14px;padding:0;background:var(--card);border:2px solid var(--accent);transition:transform .04s ease, box-shadow .2s;overflow:hidden}
+      .btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(23,190,187,.25)}
+      .appstore{background:linear-gradient(90deg, rgba(23,190,187,.18), rgba(23,190,187,.08))}
+      .playstore{background:linear-gradient(90deg, rgba(23,190,187,.08), rgba(23,190,187,.18))}
+      .badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);font-size:11px;color:#cdd3e0;margin-bottom:12px}
+      .btn img{height:48px;display:block}
+    </style>
+    <script>
+      (function(){
+        const iosLink = 'https://apps.apple.com/be/app/familycabs-parents/id6749324136?l=fr-FR&utm_source=chatgpt.com';
+        const androidLink = 'https://play.google.com/store/apps/details?id=com.phonegap.traceusGeo.familycabs';
+        const isAndroid = /Android/i.test(navigator.userAgent);
+        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const url = new URL(window.location.href);
+        const noRedirect = url.searchParams.get('no_redirect');
+        if (!noRedirect) {
+          if (isIOS) {
+            window.location.replace(iosLink);
+          } else if (isAndroid) {
+            window.location.replace(androidLink);
+          }
+        }
+        window.addEventListener('DOMContentLoaded', ()=>{
+          const uaSpan = document.getElementById('ua');
+          if (uaSpan) uaSpan.textContent = isIOS? 'iOS détecté' : isAndroid ? 'Android détecté' : 'Appareil non détecté – choisissez un store';
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <span class="badge" id="ua">Chargement…</span>
+        <h1>Installer Family Cabs</h1>
+        <p>Choisissez votre store ci‑dessous. Si vous êtes sur mobile, la redirection est automatique.</p>
+        <div class="btns">
+          <a class="btn appstore" href="https://apps.apple.com/be/app/familycabs-parents/id6749324136?l=fr-FR&utm_source=chatgpt.com" rel="noopener" target="_blank" aria-label="Télécharger sur l’App Store">
+            <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" />
+          </a>
+          <a class="btn playstore" href="https://play.google.com/store/apps/details?id=com.phonegap.traceusGeo.familycabs" rel="noopener" target="_blank" aria-label="Télécharger sur Google Play">
+            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" />
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
